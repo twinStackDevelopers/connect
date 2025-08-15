@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard - Lineage Group Services</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container glass-card">
+    <div class="logout-bar">
+      <button onclick="logout()" class="animated-button secondary-button">Logout</button>
+      <button onclick="showBookings()" class="ml-2 animated-button secondary-button">My Bookings</button>
+    </div>
+
+    <div class="search-bar">
+      <select id="filterType" class="p-2 rounded-lg input-field">
+        <option value="">All Types</option>
+        <option value="Plumbing">Plumbing</option>
+        <option value="Cleaning">Cleaning</option>
+        <option value="Gardening">Gardening</option>
+        <option value="Custom">Custom</option>
+      </select>
+      <input id="searchInput" type="text" placeholder="Search for services..." class="input-field">
+      <button onclick="performSearch()" class="animated-button">🔍</button>
+    </div>
+
+    <div id="beforeSearch">
+      <div class="section">
+        <h2>Popular Services</h2>
+        <div class="categories">
+          <div class="category glass-card" onclick="prefillSearch('Plumbing')">Plumbing</div>
+          <div class="category glass-card" onclick="prefillSearch('Cleaning')">Cleaning</div>
+          <div class="category glass-card" onclick="prefillSearch('Gardening')">Gardening</div>
+          <div class="category glass-card" onclick="prefillSearch('Custom')">Custom</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="afterSearch" style="display: none;">
+      <div class="section">
+        <h2>Search Results</h2>
+        <div id="resultsContainer" class="results"></div>
+      </div>
+    </div>
+
+    <div id="bookingsSection" style="display: none;">
+      <div class="section">
+        <h2>My Bookings</h2>
+        <div id="bookingsContainer" class="results"></div>
+        <button onclick="hideBookings()" class="mt-4 animated-button secondary-button">Close</button>
+      </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal hidden">
+      <div class="modal-content glass-card">
+        <span id="modalClose" class="modal-close">&times;</span>
+        <h2>Book <span id="serviceName"></span></h2>
+        <form id="bookingForm" novalidate>
+          <label class="block text-sm">
+            Preferred Date
+            <input type="date" name="date" required class="mt-1 w-full p-2 rounded-lg input-field" min="2025-08-14">
+          </label>
+          <label class="block text-sm mt-4">
+            Preferred Time
+            <input type="time" name="time" required class="mt-1 w-full p-2 rounded-lg input-field">
+          </label>
+          <label class="block text-sm mt-4">
+            Payment Method
+            <select name="payment" required class="mt-1 w-full p-2 rounded-lg input-field">
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Mobile Money">Mobile Money</option>
+            </select>
+          </label>
+          <label class="block text-sm mt-4">
+            Additional Notes
+            <textarea name="notes" rows="4" class="mt-1 w-full p-2 rounded-lg input-field"></textarea>
+          </label>
+          <div class="mt-4 flex items-center gap-3">
+            <button type="submit" class="animated-button">Submit Booking</button>
+            <span id="bookingStatus" class="text-sm text-gray-600"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal hidden">
+      <div class="modal-content glass-card">
+        <span id="reviewModalClose" class="modal-close">&times;</span>
+        <h2>Review <span id="reviewServiceName"></span></h2>
+        <form id="reviewForm" novalidate>
+          <label class="block text-sm">
+            Rating
+            <select name="rating" required class="mt-1 w-full p-2 rounded-lg input-field">
+              <option value="1">1 ★</option>
+              <option value="2">2 ★</option>
+              <option value="3">3 ★</option>
+              <option value="4">4 ★</option>
+              <option value="5">5 ★</option>
+            </select>
+          </label>
+          <label class="block text-sm mt-4">
+            Comment
+            <textarea name="comment" rows="4" required class="mt-1 w-full p-2 rounded-lg input-field"></textarea>
+          </label>
+          <div class="mt-4 flex items-center gap-3">
+            <button type="submit" class="animated-button">Submit Review</button>
+            <span id="reviewStatus" class="text-sm text-gray-600"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Lineage Group Services</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-container glass-card">
+    <h2>Login</h2>
+    <form id="loginForm" novalidate>
+      <label class="block text-sm">Email
+        <input id="loginEmail" type="email" required class="mt-1 w-full p-2 rounded-lg border input-field">
+      </label>
+      <label class="block text-sm mt-4">Password
+        <input id="loginPassword" type="password" required class="mt-1 w-full p-2 rounded-lg border input-field">
+      </label>
+      <div class="mt-4 flex items-center gap-3">
+        <button type="submit" class="animated-button">Login</button>
+        <span id="loginStatus" class="text-sm text-gray-600"></span>
+      </div>
+    </form>
+    <p>Don't have an account? <a href="register.html" class="text-blue-500 hover:underline">Register</a></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

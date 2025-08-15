@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provider Dashboard - Lineage Group Services</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container glass-card">
+    <div class="logout-bar">
+      <button onclick="logout()" class="animated-button secondary-button">Logout</button>
+      <button onclick="showServices()" class="ml-2 animated-button secondary-button">My Services</button>
+      <button onclick="showProviderBookings()" class="ml-2 animated-button secondary-button">My Bookings</button>
+    </div>
+
+    <div class="section">
+      <h2>Add New Service</h2>
+      <form id="serviceForm" novalidate>
+        <label class="block text-sm">
+          Service Name
+          <input name="name" type="text" required class="mt-1 w-full p-2 rounded-lg input-field">
+        </label>
+        <label class="block text-sm mt-4">
+          Type
+          <select name="type" required class="mt-1 w-full p-2 rounded-lg input-field" id="serviceType">
+            <option value="Plumbing">Plumbing</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Gardening">Gardening</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </label>
+        <label class="block text-sm mt-4" id="customTypeLabel" style="display: none;">
+          Custom Service Type
+          <input name="customType" type="text" class="mt-1 w-full p-2 rounded-lg input-field" placeholder="e.g., Electrical Work">
+        </label>
+        <label class="block text-sm mt-4">
+          Description
+          <textarea name="description" rows="4" required class="mt-1 w-full p-2 rounded-lg input-field"></textarea>
+        </label>
+        <label class="block text-sm mt-4">
+          Cost
+          <input name="cost" type="text" required class="mt-1 w-full p-2 rounded-lg input-field" placeholder="e.g., K200/hour">
+        </label>
+        <label class="block text-sm mt-4">
+          Location
+          <input name="location" type="text" required class="mt-1 w-full p-2 rounded-lg input-field" placeholder="e.g., Lusaka Central">
+        </label>
+        <label class="block text-sm mt-4">
+          Contact Number
+          <input name="phone" type="tel" required pattern="\\+?[0-9]{9,12}" class="mt-1 w-full p-2 rounded-lg input-field" placeholder="e.g., +260977123456">
+        </label>
+        <div class="mt-4 flex items-center gap-3">
+          <button type="submit" class="animated-button">Add Service</button>
+          <span id="serviceStatus" class="text-sm text-gray-600"></span>
+        </div>
+      </form>
+    </div>
+
+    <div id="servicesSection" style="display: none;">
+      <div class="section">
+        <h2>My Services</h2>
+        <div id="servicesContainer" class="results"></div>
+        <button onclick="hideServices()" class="mt-4 animated-button secondary-button">Close</button>
+      </div>
+    </div>
+
+    <div id="providerBookingsSection" style="display: none;">
+      <div class="section">
+        <h2>My Bookings</h2>
+        <div id="providerBookingsContainer" class="results"></div>
+        <button onclick="hideProviderBookings()" class="mt-4 animated-button secondary-button">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script src="provider.js"></script>
+</body>
+</html>

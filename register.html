@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Lineage Group Services</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-container glass-card">
+    <h2>Register</h2>
+    <form id="registerForm" novalidate>
+      <label class="block text-sm">Full Name
+        <input id="registerName" type="text" required class="mt-1 w-full p-2 rounded-lg border input-field">
+      </label>
+      <label class="block text-sm mt-4">Email
+        <input id="registerEmail" type="email" required class="mt-1 w-full p-2 rounded-lg border input-field">
+      </label>
+      <label class="block text-sm mt-4">Password
+        <input id="registerPassword" type="password" required minlength="6" class="mt-1 w-full p-2 rounded-lg border input-field">
+      </label>
+      <label class="block text-sm mt-4">Role
+        <select id="registerRole" required class="mt-1 w-full p-2 rounded-lg border input-field">
+          <option value="" disabled selected>Select Role</option>
+          <option value="client">Client</option>
+          <option value="provider">Provider</option>
+        </select>
+      </label>
+      <div class="mt-4 flex items-center gap-3">
+        <button type="submit" class="animated-button">Register</button>
+        <span id="registerStatus" class="text-sm text-gray-600"></span>
+      </div>
+    </form>
+    <p>Already have an account? <a href="index.html" class="text-blue-500 hover:underline">Login</a></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
